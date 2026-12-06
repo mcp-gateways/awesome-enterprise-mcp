@@ -1,0 +1,48 @@
+name: Monthly link check
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Run the checker
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          # Warnings for the URLs in known-warnings.txt were confirmed by hand; they are listed but not counted.
+          python3 .github/scripts/check.py README.md --known-warnings .github/known-warnings.txt --report "$RUNNER_TEMP/report.md" || code=$?
+          echo "CHECK_EXIT=$code" >> "$GITHUB_ENV"
+          # Other warnings do not change the exit code, so look at the report too.
+          if ! grep -q '^No problems found\.$' "$RUNNER_TEMP/report.md"; then
+            echo "HAS_PROBLEMS=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Update the monthly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$CHECK_EXIT" = "0" ] && [ -z "$HAS_PROBLEMS" ]; then
+            echo "No problems found."
+            exit 0
+          fi
+          # Only an issue this workflow opened is reused, never one with the same title from someone else.
+          number=$(gh issue list --state open --author app/github-actions --search "Monthly link check in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            # A new comment notifies watchers; editing the body would not.
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh issue create --title "Monthly link check" --body-file "$RUNNER_TEMP/report.md"
+          fi

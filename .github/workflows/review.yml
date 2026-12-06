@@ -1,0 +1,59 @@
+name: Review entry
+
+# Runs with a write token on pull requests from forks. It never checks out or
+# runs the pull request's code: the README is read as data through the API,
+# and event values reach the steps only through env.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - README.md
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# One run per pull request at a time; a newer push cancels the older run.
+concurrency:
+  group: review-entry-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the base branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Fetch the pull request README as data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$HEAD_REPO/contents/README.md?ref=$HEAD_SHA" \
+            -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/head.md"
+
+      - name: Run the checker
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          python3 .github/scripts/check.py "$RUNNER_TEMP/head.md" --base README.md --report "$RUNNER_TEMP/report.md" || code=$?
+          echo "CHECK_EXIT=$code" >> "$GITHUB_ENV"
+
+      - name: Post the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --edit-last --body-file "$RUNNER_TEMP/report.md" || gh pr comment "$PR" --body-file "$RUNNER_TEMP/report.md"
+
+      - name: Fail if the check found errors
+        run: |
+          if [ "$CHECK_EXIT" != "0" ]; then
+            echo "The check found errors. See the pull request comment."
+            exit 1
+          fi

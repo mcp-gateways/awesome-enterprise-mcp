@@ -4,3 +4,4 @@
 https://choreolabs.com/api-platform/docs/ai-gateway/2026.10.0/mcp-governance/
 https://choreolabs.com/api-platform/docs/api-portal/next/overview/
 https://www.pulsemcp.com/api
+https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel

@@ -321,7 +321,7 @@ class CheckTests(unittest.TestCase):
         known = load_known_warnings(os.path.join(here, "..", "known-warnings.txt"))
         with open(os.path.join(here, "..", "..", "README.md"), encoding="utf-8") as f:
             urls = {e.url for e in parse_entries(f.read())}
-        self.assertEqual(len(known), 3)
+        self.assertEqual(len(known), 4)
         self.assertLessEqual(known, urls)
 
     def test_main_known_warnings_keep_report_clean(self):

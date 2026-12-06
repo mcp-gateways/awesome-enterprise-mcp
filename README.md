@@ -2,7 +2,7 @@
 
 A list of products, projects and specifications for running the Model Context Protocol (MCP) in organizations.
 
-> **Disclosure:** maintained by Jimmy Pal, who works at a marketing agency with clients among the companies named here. Entries are alphabetical within each section, and any project that meets the rules in [contributing.md](contributing.md) can add itself. Corrections are welcome as issues.
+> **Disclosure:** maintained by a team whose clients include some of the companies named here. Entries are alphabetical within each section, and any project that meets the rules in [contributing.md](contributing.md) can add itself. Corrections are welcome as issues.
 
 ## Contents
 

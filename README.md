@@ -17,8 +17,8 @@ A list of products, projects and specifications for running the Model Context Pr
 
 ## Enterprise MCP gateways
 
-- [Aembit MCP Identity Gateway](https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/) - Gateway in Aembit's access platform, which treats AI agents as attested workload identities; users sign in through an OIDC provider, blocked tools are refused, and it holds per-user OAuth tokens.
 - [Agen.co](https://developers.frontegg.com/agen-for-work/sources/custom-connectors) - Frontegg's governance proxy for agent tool access; custom connectors put your MCP servers and APIs behind its MCP gateway, tools stay denied until a policy grants them, and each call is logged.
+- [Aembit MCP Identity Gateway](https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/) - Gateway in Aembit's access platform, which treats AI agents as attested workload identities; users sign in through an OIDC provider, blocked tools are refused, and it holds per-user OAuth tokens.
 - [agentgateway](https://agentgateway.dev/docs/standalone/latest/documentation/mcp/mcp-authz/) - Open source proxy for MCP, A2A and LLM traffic, created by Solo.io; CEL rules on token claims decide the tools each client reaches, and on Solo Enterprise an agent service account is the token actor.
 - [Amazon Bedrock AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) - Managed AWS gateway giving agents one entry point to tools; callers present a JWT or IAM credentials, Cedar policies check calls per agent principal, and it stores upstream OAuth clients and API keys.
 - [Arcade](https://docs.arcade.dev/en/operate/governance/mcp-gateways) - Platform whose MCP gateways combine tools from several servers; users sign in through an OIDC provider, groups limit tools, each agent can get its own tool executor API key, and it hosts MCP servers.

@@ -10,9 +10,15 @@ A list of products, projects and specifications for running the Model Context Pr
 
 ## Guides and comparisons
 
+- [Awesome Free MCP Hosting](https://github.com/mcp-gateways/awesome-free-mcp-hosting) - Lists free plans and free trials for hosting remote MCP servers, with each provider's free limits linked to its own pricing or docs page.
 - [Best Enterprise Agent Gateways](https://github.com/mcp-gateways/best-enterprise-agent-gateways) - Compares agent gateways and agent identity providers on per-agent identity, OAuth or OIDC sign-in, per-agent access, delegated credentials and per-agent audit logs.
 - [Best Enterprise MCP Gateways](https://github.com/mcp-gateways/best-enterprise-mcp-gateways) - Compares commercial and open source MCP gateways on caller sign-in, access per role or tool, upstream credentials held by the gateway and audit export.
 - [Best Managed MCP Platforms](https://github.com/mcp-gateways/best-managed-mcp-platforms) - Compares platforms that run MCP servers for you, by client authentication, secrets, scaling and per-server logs.
+- [How MCP authorization works](https://github.com/mcp-gateways/mcp-authorization) - Guide to the MCP authorization flow step by step, from protected resource metadata and client registration to PKCE, resource indicators, token audience and step-up.
+- [How to host a remote MCP server](https://github.com/mcp-gateways/mcp-server-hosting) - Guide to running an MCP server over Streamable HTTP, covering endpoint rules, stateless scaling, authorization, upstream secrets, streaming and logs.
+- [MCP audit logging: what to record for each tool call](https://github.com/mcp-gateways/mcp-audit-logging) - Guide to the fields an MCP audit record needs, where the protocol and the access token expose each one, what never to log, and how records reach a SIEM.
+- [MCP security: risks and controls](https://github.com/mcp-gateways/mcp-security) - Guide that pairs each MCP security risk, from token passthrough and SSRF to tool poisoning and prompt injection, with the control its source gives.
+- [What is agent identity?](https://github.com/mcp-gateways/agent-identity) - Guide to giving AI agents their own identities and credentials, acting as themselves or for a user through token exchange, with access and audit per agent.
 - [What is an MCP gateway?](https://github.com/mcp-gateways/mcp-gateway) - Guide to what an MCP gateway does, what it enforces, how it differs from an MCP proxy or server, and how to evaluate one.
 
 ## Enterprise MCP gateways
